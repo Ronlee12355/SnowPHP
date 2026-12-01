@@ -1,8 +1,31 @@
 <IfModule mod_rewrite.c>
-  Options +FollowSymlinks
+  Options -Indexes
   RewriteEngine On
-  
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteRule ^(.*)$ index.php/$1 [QSA,PT,L]
+
+  # public 下真实存在的静态文件直接放行
+  RewriteRule ^public/ - [L]
+
+  # index.php 本身不再重写，避免死循环
+  RewriteRule ^index\.php$ - [L]
+
+  # 其余请求全部交给入口文件，由 core\lib\route 解析
+  RewriteRule ^(.*)$ index.php [QSA,L,PT]
+</IfModule>
+
+# 源码、配置、运行时文件一律不允许通过 URL 直接访问
+RedirectMatch 404 ^/(core|app|component|vendor|Runtime)(/|$)
+RedirectMatch 404 ^/\.(git|vscode|project|htaccess)
+RedirectMatch 404 \.(md|json|lock|log|sql|sh)$
+
+# 只有 index.php 允许执行，别的 .php 文件即使被直接请求也不执行
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(?!index\.php$).+\.(php|phtml|phar|phtm)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "^(?!index\.php$).+\.(php|phtml|phar|phtm)$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
 </IfModule>

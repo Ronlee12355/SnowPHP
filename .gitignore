@@ -1,0 +1,18 @@
+# 依赖不打进版本库，composer install 还原
+/vendor/
+
+# 运行时目录：日志、本地数据库配置
+/Runtime/*
+!/Runtime/.gitkeep
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.project
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak

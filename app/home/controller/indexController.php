@@ -1,12 +1,15 @@
 <?php
 namespace app\home\controller;
 
-use core\lib\model;
+use app\home\model\mySiteModel;
 
-class indexController{
+class indexController extends \core\snow{
     public function index(){
-       $model = new model();
-       $res = $model->select('ms_essay','*');
-       dump($res);
+        $model=new mySiteModel();
+        $essayList=$model->getEssays(20);
+
+        $this->assign('title','文章列表');
+        $this->assign('essayList',$essayList);
+        $this->render();
     }
 }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?php echo htmlspecialchars($title); ?></title>
+    <link rel="stylesheet" href="/public/js/materialze/css/materialize.min.css">
+</head>
+<body>
+<div class="container">
+    <h4><?php echo htmlspecialchars($title); ?></h4>
+
+    <?php if(empty($essayList)){ ?>
+        <p class="grey-text">暂时没有数据，先检查数据库配置和 ms_essay 表。</p>
+    <?php }else{ ?>
+        <table class="striped">
+            <thead>
+                <tr>
+                    <?php foreach(array_keys($essayList[0]) as $column){ ?>
+                        <th><?php echo htmlspecialchars((string)$column); ?></th>
+                    <?php } ?>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach($essayList as $row){ ?>
+                    <tr>
+                        <?php foreach($row as $value){ ?>
+                            <td><?php echo htmlspecialchars((string)$value); ?></td>
+                        <?php } ?>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
+    <?php } ?>
+</div>
+</body>
+</html>
